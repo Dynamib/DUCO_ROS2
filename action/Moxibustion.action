@@ -1,0 +1,12 @@
+# Goal: 任务目标
+int32 repeat_times    # 往返循环的总次数
+float64 speed_scale   # 速度缩放 (0.1 ~ 1.0)
+---
+# Result: 最终结果
+bool success          # 任务是否圆满完成
+string message        # 状态信息
+---
+# Feedback: 实时反馈
+int32 current_loop    # 当前是第几次往返
+float32 progress      # 当前循环的百分比进度
+string status         # 当前状态（如 "Going to E", "Returning to C"）
