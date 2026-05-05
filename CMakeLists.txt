@@ -28,7 +28,13 @@ install(
   FILES_MATCHING PATTERN "*.py"
 )
 
-# 4. 安装 Python 脚本入口
+# 4. 安装 Launch 文件
+install(
+  DIRECTORY launch/
+  DESTINATION share/${PROJECT_NAME}/launch
+)
+
+# 5. 安装 Python 脚本入口
 install(PROGRAMS
   patient_calibration/moxibustion_action_server.py
   DESTINATION lib/${PROJECT_NAME}

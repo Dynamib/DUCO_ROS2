@@ -6,6 +6,8 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 
 import math
+from pathlib import Path
+
 import numpy as np
 import time
 import tf_transformations
@@ -29,11 +31,15 @@ class MoxibustionRealRobotServer(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
         
         # 2. 加载路径数据
+        self.cache_dir = Path.home() / ".cache" / "patient_calibration"
+        self.declare_parameter("path_name", "default_path")
+        path_name = self.get_parameter("path_name").value
+        self.path_file = self.cache_dir / f"{path_name}.npy"
         try:
-            self.local_path = np.load('/tmp/moxibustion_path.npy')
-            self.get_logger().info(f"✅ 成功加载路径，共 {len(self.local_path)} 个点")
+            self.local_path = np.load(str(self.path_file))
+            self.get_logger().info(f"✅ 成功加载路径 ({self.path_file})，共 {len(self.local_path)} 个点")
         except:
-            self.get_logger().error("❌ 未找到路径文件！请先运行采样程序。")
+            self.get_logger().error(f"❌ 未找到路径文件 ({self.path_file})！请先运行采样程序。")
             self.local_path = None
 
         # 3. MoveIt 2 搬运工：服务与 Action 客户端
